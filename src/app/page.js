@@ -5,7 +5,8 @@ const services = [
     number: "01",
     title: "Professional Cleaning",
     category: "Industrial & domestic",
-    description: "Professional cleaning solutions for homes, offices, commercial properties and industrial facilities.",
+    description:
+      "Experience the confidence of a clean, welcoming and professionally maintained space. From homes to industrial facilities, Nexara brings care, consistency and attention to detail to every cleaning assignment.",
     href: "/cleaning",
     symbol: "✦",
   },
@@ -13,15 +14,17 @@ const services = [
     number: "02",
     title: "Grounds Maintenance",
     category: "Commercial lawn care",
-    description: "Keep estates, corporate compounds and large outdoor spaces well maintained and presentable.",
+    description:
+      "Make a lasting impression with well-kept outdoor spaces. We help estates, corporate compounds and facilities maintain the beauty, order and professional appearance their properties deserve.",
     href: "/grounds-maintenance",
     symbol: "↗",
   },
   {
     number: "03",
-    title: "Fumigation",
-    category: "Specialist pest control",
-    description: "Targeted pest-control services delivered through qualified specialist operators.",
+    title: "Fumigation & Pest Control",
+    category: "Specialist pest management",
+    description:
+      "Protect the comfort and integrity of your property with targeted pest-management solutions, guided by professional assessment, appropriate treatment planning and responsible service.",
     href: "/fumigation",
     symbol: "◎",
   },
@@ -32,11 +35,15 @@ export default function Home() {
     <main>
       <header className="site-header">
         <div className="shell header-inner">
-          <Link href="/" className="brand" aria-label="Estate & Facility home">
-            <span className="brand-mark">E<span>F</span></span>
+          <Link
+            href="/"
+            className="brand"
+            aria-label="Nexara home"
+          >
+            <span className="brand-mark">N</span>
             <span className="brand-name">
-              ESTATE <i>&</i> FACILITY
-              <small>MANAGEMENT SERVICES</small>
+              NEXARA
+              <small>FACILITY & PROPERTY SERVICES</small>
             </span>
           </Link>
 
@@ -58,21 +65,29 @@ export default function Home() {
           <div className="art-line line-one" />
           <div className="art-line line-two" />
           <div className="art-line line-three" />
-          <div className="art-caption">EST. <span> / </span> FACILITY SERVICES</div>
+          <div className="art-caption">
+            NEXARA <span> / </span> PROPERTY CARE
+          </div>
         </div>
 
         <div className="shell hero-inner">
           <div className="eyebrow hero-eyebrow">
             <span className="eyebrow-line" />
-            PROFESSIONAL FACILITY SERVICES
+            NEXARA / FACILITY & PROPERTY SERVICES
           </div>
 
-          <h1>Care for the spaces<br />that <em>matter.</em></h1>
+          <h1>
+            Exceptional care for
+            <br />
+            <em>exceptional spaces.</em>
+          </h1>
 
           <p className="hero-copy">
-            Industrial and domestic cleaning, commercial grounds
-            maintenance and specialist fumigation, brought together
-            under one professional service company.
+            Your property deserves more than a service. It deserves
+            a partner committed to quality, professionalism and
+            lasting results. Nexara brings cleaning, grounds
+            maintenance and specialist pest control together
+            under one standard of care.
           </p>
 
           <div className="hero-actions">
@@ -85,9 +100,9 @@ export default function Home() {
           </div>
 
           <div className="hero-foot">
-            <span>PROPERTY CARE</span>
+            <span>PROFESSIONAL CARE</span>
             <span className="foot-divider" />
-            <span>COMMERCIAL & RESIDENTIAL</span>
+            <span>QUALITY YOU CAN TRUST</span>
           </div>
         </div>
       </section>
@@ -100,11 +115,18 @@ export default function Home() {
                 <span className="eyebrow-line" />
                 OUR SERVICES
               </div>
-              <h2>One company.<br /><em>Three capabilities.</em></h2>
+
+              <h2>
+                One trusted partner.
+                <br />
+                <em>Three essential services.</em>
+              </h2>
             </div>
+
             <p>
-              Choose the service that fits your property. We coordinate
-              the people, equipment and delivery from enquiry to completion.
+              Whether you manage a home, an estate or a commercial
+              facility, Nexara is committed to delivering professional
+              property care built around your needs and expectations.
             </p>
           </div>
 
@@ -117,9 +139,11 @@ export default function Home() {
                     {service.symbol}
                   </span>
                 </div>
+
                 <div className="card-category">{service.category}</div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
+
                 <Link href={service.href} className="card-link">
                   Explore service <span>↗</span>
                 </Link>
@@ -134,17 +158,36 @@ export default function Home() {
           <div>
             <div className="eyebrow section-eyebrow">
               <span className="eyebrow-line" />
-              OUR APPROACH
+              THE NEXARA STANDARD
             </div>
-            <h2>Built around<br /><em>your property.</em></h2>
+
+            <h2>
+              Built on trust.
+              <br />
+              <em>Defined by excellence.</em>
+            </h2>
           </div>
 
           <div className="approach-copy">
             <p>
-              Tell us what your property needs. We assess the scope,
-              coordinate the appropriate service team and provide a
-              quotation for the work.
+              We believe exceptional service begins with listening.
+              We take time to understand your property, your
+              expectations and the standards you want to maintain.
             </p>
+
+            <p>
+              From the first enquiry to service completion, our
+              approach is built around responsible personnel,
+              clear communication, agreed service standards and
+              customer satisfaction.
+            </p>
+
+            <p>
+              Our goal is to earn your confidence through consistent
+              delivery, thoughtful property care and a partnership
+              that grows with your needs.
+            </p>
+
             <Link href="/request-quote" className="button button-dark">
               Start an enquiry <span>↗</span>
             </Link>
@@ -154,7 +197,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="shell footer-inner">
-          <span>ESTATE & FACILITY</span>
+          <span>NEXARA</span>
           <span>Cleaning · Grounds · Fumigation</span>
           <Link href="/request-quote">Request a quote ↗</Link>
         </div>

@@ -1,27 +1,63 @@
 ﻿import { Resend } from "resend";
 
-const allowedServices = new Set([
-  "cleaning",
-  "grounds",
-  "fumigation",
-]);
+const serviceNames = {
+  cleaning: "Industrial & Domestic Cleaning",
+  grounds: "Commercial Grounds Maintenance",
+  fumigation: "Fumigation & Pest Control",
+};
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function clean(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
 export async function POST(request) {
   try {
-    const data = await request.json();
+    let data;
 
-    const service = String(data.service || "").trim();
-    const name = String(data.name || "").trim();
-    const email = String(data.email || "").trim();
-    const phone = String(data.phone || "").trim();
-    const property = String(data.property || "").trim();
-    const location = String(data.location || "").trim();
-    const details = String(data.details || "").trim();
+    try {
+      data = await request.json();
+    } catch {
+      return Response.json(
+        { error: "Invalid quotation request." },
+        { status: 400 }
+      );
+    }
+
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return Response.json(
+        { error: "Invalid quotation request." },
+        { status: 400 }
+      );
+    }
+
+    // Support the new services array and the previous service field.
+    const requestedServices = Array.isArray(data.services)
+      ? data.services
+      : [data.service];
+
+    const validServices =
+      requestedServices.length > 0 &&
+      requestedServices.every(
+        (service) =>
+          typeof service === "string" &&
+          Object.hasOwn(serviceNames, service)
+      );
+
+    const services = validServices
+      ? [...new Set(requestedServices)]
+      : [];
+
+    const name = clean(data.name);
+    const email = clean(data.email);
+    const phone = clean(data.phone);
+    const property = clean(data.property);
+    const location = clean(data.location);
+    const details = clean(data.details);
 
     if (
-      !allowedServices.has(service) ||
+      services.length === 0 ||
       name.length < 2 ||
       !emailPattern.test(email) ||
       phone.length < 7 ||
@@ -43,11 +79,17 @@ export async function POST(request) {
     const to = process.env.QUOTE_TO_EMAIL;
 
     if (!apiKey || !from || !to) {
+      console.error("Quotation email configuration is missing.");
+
       return Response.json(
         { error: "Quotation delivery is not configured yet." },
         { status: 503 }
       );
     }
+
+    const selectedNames = services.map(
+      (service) => serviceNames[service]
+    );
 
     const resend = new Resend(apiKey);
 
@@ -55,11 +97,15 @@ export async function POST(request) {
       from,
       to: [to],
       replyTo: email,
-      subject: `New quotation enquiry: ${service}`,
+      subject: `New Nexara quotation enquiry (${services.length} service${
+        services.length === 1 ? "" : "s"
+      })`,
       text: [
-        "NEW QUOTATION ENQUIRY",
+        "NEW NEXARA QUOTATION ENQUIRY",
         "",
-        `Service: ${service}`,
+        "Services requested:",
+        ...selectedNames.map((service) => `- ${service}`),
+        "",
         `Name: ${name}`,
         `Email: ${email}`,
         `Phone: ${phone}`,
@@ -72,7 +118,7 @@ export async function POST(request) {
     });
 
     if (error || !result?.id) {
-      console.error("Resend delivery failed:", error);
+      console.error("Resend quotation delivery failed:", error);
 
       return Response.json(
         { error: "We could not send your enquiry. Please try again." },
@@ -82,7 +128,7 @@ export async function POST(request) {
 
     return Response.json({ success: true });
   } catch (error) {
-    console.error("Quote delivery failed:", error.message);
+    console.error("Quotation delivery failed:", error);
 
     return Response.json(
       { error: "We could not send your enquiry. Please try again." },
@@ -90,4 +136,3 @@ export async function POST(request) {
     );
   }
 }
-
