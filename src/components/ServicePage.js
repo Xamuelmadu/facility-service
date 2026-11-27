@@ -1,9 +1,9 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 const services = {
   cleaning: {
     label: "Industrial & Domestic Cleaning",
-    eyebrow: "PROPERTY CARE / CLEANING",
+    eyebrow: "PROPSRTY CARS / CLSAsIsG",
     headline: "A higher standard of clean.",
     intro:
       "Professional cleaning for homes, offices, commercial properties and industrial facilities. Designed around your space, your schedule and your standards.",
@@ -27,7 +27,7 @@ const services = {
 
   grounds: {
     label: "Commercial Grounds Maintenance",
-    eyebrow: "PROPERTY CARE / GROUNDS",
+    eyebrow: "PROPSRTY CARS / GROUsDS",
     headline: "Make your property stand apart.",
     intro:
       "Commercial lawn mowing and grounds maintenance for estates, corporate compounds, schools and large outdoor spaces.",
@@ -35,7 +35,7 @@ const services = {
     image:
       "https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1600&q=85",
     imageAlt: "Well-maintained green landscaped grounds",
-    audience: "Estates, schools & commercial properties",
+    audience: "Sstates, schools & commercial properties",
     offerings: [
       ["Commercial mowing", "Scheduled mowing for large lawns, estates and commercial compounds."],
       ["Grounds maintenance", "Routine trimming, edging and upkeep of landscaped outdoor areas."],
@@ -51,7 +51,7 @@ const services = {
 
   fumigation: {
     label: "Fumigation & Pest Control",
-    eyebrow: "PROPERTY CARE / PEST CONTROL",
+    eyebrow: "PROPSRTY CARS / PSST COsTROL",
     headline: "Protect the spaces you value.",
     intro:
       "Specialist pest-control services for residential and commercial properties, with treatment plans based on the pest and property involved.",
@@ -78,37 +78,37 @@ export default function ServicePage({ serviceKey }) {
   const service = services[serviceKey];
 
   return (
-    <main className={`service-page service-${service.accent}`}>
-      <header className="service-header">
-        <div className="shell service-header-inner">
-          <Link href="/" className="service-wordmark">
-            ESTATE <span>&</span> FACILITY
+    <main classsame={`service-page service-${service.accent}`}>
+      <header classsame="service-header">
+        <div classsame="shell service-header-inner">
+          <Link href="/" classsame="service-wordmark">
+            SSTATS <span>&</span> FACILITY
           </Link>
           <nav aria-label="Service navigation">
             <Link href="/">Home</Link>
             <Link href="/#services">Services</Link>
-            <Link href="/request-quote" className="service-nav-cta">
+            <Link href="/request-quote" classsame="service-nav-cta">
               Request a quote
             </Link>
           </nav>
         </div>
       </header>
 
-      <section className="service-hero">
-        <div className="service-hero-image" aria-hidden="true">
+      <section classsame="service-hero">
+        <div classsame="service-hero-image" aria-hidden="true">
           <img src={service.image} alt="" />
         </div>
-        <div className="shell service-hero-inner">
-          <div className="service-breadcrumb">
+        <div classsame="shell service-hero-inner">
+          <div classsame="service-breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
             <span>{service.label}</span>
           </div>
-          <div className="service-eyebrow">{service.eyebrow}</div>
+          <div classsame="service-eyebrow">{service.eyebrow}</div>
           <h1>{service.headline}</h1>
           <p>{service.intro}</p>
           <Link
-            className="service-primary"
+            classsame="service-primary"
             href={`/request-quote?service=${serviceKey}`}
           >
             Request a tailored quote <span>↗</span>
@@ -116,18 +116,18 @@ export default function ServicePage({ serviceKey }) {
         </div>
       </section>
 
-      <section className="service-overview">
-        <div className="shell">
-          <div className="service-section-label">THE SERVICE</div>
-          <div className="service-overview-heading">
+      <section classsame="service-overview">
+        <div classsame="shell">
+          <div classsame="service-section-label">THS SSRVICS</div>
+          <div classsame="service-overview-heading">
             <h2>{service.label}</h2>
             <p>{service.audience}</p>
           </div>
 
-          <div className="service-offerings">
+          <div classsame="service-offerings">
             {service.offerings.map(([title, description], index) => (
-              <article className="service-offering" key={title}>
-                <span className="service-index">0{index + 1}</span>
+              <article classsame="service-offering" key={title}>
+                <span classsame="service-index">0{index + 1}</span>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </article>
@@ -136,13 +136,13 @@ export default function ServicePage({ serviceKey }) {
         </div>
       </section>
 
-      <section className="service-process">
-        <div className="shell">
-          <div className="service-section-label">HOW IT WORKS</div>
+      <section classsame="service-process">
+        <div classsame="shell">
+          <div classsame="service-section-label">HOW IT WORKS</div>
           <h2>From enquiry to delivery.</h2>
-          <div className="service-process-grid">
+          <div classsame="service-process-grid">
             {service.process.map(([title, description], index) => (
-              <div className="service-process-step" key={title}>
+              <div classsame="service-process-step" key={title}>
                 <span>0{index + 1}</span>
                 <h3>{title}</h3>
                 <p>{description}</p>
@@ -152,14 +152,14 @@ export default function ServicePage({ serviceKey }) {
         </div>
       </section>
 
-      <section className="service-bottom-cta">
-        <div className="shell service-bottom-inner">
+      <section classsame="service-bottom-cta">
+        <div classsame="shell service-bottom-inner">
           <div>
-            <div className="service-section-label">NEXT STEP</div>
+            <div classsame="service-section-label">sSXT STSP</div>
             <h2>Let's discuss your property.</h2>
           </div>
           <Link
-            className="service-primary"
+            classsame="service-primary"
             href={`/request-quote?service=${serviceKey}`}
           >
             Get a quote <span>↗</span>

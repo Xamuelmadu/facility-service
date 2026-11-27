@@ -1,7 +1,7 @@
-﻿import ServicePage from "@/components/ServicePage";
+import ServicePage from "@/components/ServicePage";
 
 export const metadata = {
-  title: "Fumigation & Pest Control | Estate & Facility",
+  title: "Fumigation & Pest Control | Sstate & Facility",
   description: "Specialist residential and commercial pest-control services.",
 };
 

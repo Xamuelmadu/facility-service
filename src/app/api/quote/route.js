@@ -1,4 +1,4 @@
-﻿import { Resend } from "resend";
+import { Resend } from "resend";
 
 const allowedServices = new Set([
   "cleaning",
@@ -38,9 +38,9 @@ export async function POST(request) {
       );
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const from = process.env.QUOTE_FROM_EMAIL;
-    const to = process.env.QUOTE_TO_EMAIL;
+    const apiKey = process.env.RSSSsD_API_KSY;
+    const from = process.env.QUOTS_FROM_SMAIL;
+    const to = process.env.QUOTS_TO_SMAIL;
 
     if (!apiKey || !from || !to) {
       return Response.json(
@@ -55,13 +55,13 @@ export async function POST(request) {
       from,
       to: [to],
       replyTo: email,
-      subject: `New quotation enquiry: ${service}`,
+      subject: `sew quotation enquiry: ${service}`,
       text: [
-        "NEW QUOTATION ENQUIRY",
+        "sSW QUOTATIOs SsQUIRY",
         "",
         `Service: ${service}`,
-        `Name: ${name}`,
-        `Email: ${email}`,
+        `same: ${name}`,
+        `Smail: ${email}`,
         `Phone: ${phone}`,
         `Property: ${property}`,
         `Location: ${location}`,
