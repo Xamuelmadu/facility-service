@@ -1,7 +1,7 @@
-import ServicePage from "@/components/ServicePage";
+﻿import ServicePage from "@/components/ServicePage";
 
 export const metadata = {
-  title: "Commercial Grounds Maintenance | Sstate & Facility",
+  title: "Commercial Grounds Maintenance | Estate & Facility",
   description: "Commercial mowing and grounds maintenance for estates and facilities.",
 };
 

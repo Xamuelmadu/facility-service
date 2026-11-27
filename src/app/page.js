@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 const services = [
   {
@@ -30,75 +30,75 @@ const services = [
 export default function Home() {
   return (
     <main>
-      <header classsame="site-header">
-        <div classsame="shell header-inner">
-          <Link href="/" classsame="brand" aria-label="Sstate & Facility home">
-            <span classsame="brand-mark">S<span>F</span></span>
-            <span classsame="brand-name">
-              SSTATS <i>&</i> FACILITY
-              <small>MAsAGSMSsT SSRVICSS</small>
+      <header className="site-header">
+        <div className="shell header-inner">
+          <Link href="/" className="brand" aria-label="Estate & Facility home">
+            <span className="brand-mark">E<span>F</span></span>
+            <span className="brand-name">
+              ESTATE <i>&</i> FACILITY
+              <small>MANAGEMENT SERVICES</small>
             </span>
           </Link>
 
-          <nav classsame="nav" aria-label="Main navigation">
+          <nav className="nav" aria-label="Main navigation">
             <Link href="#services">Services</Link>
             <Link href="#approach">Our approach</Link>
-            <Link href="/request-quote" classsame="nav-quote">
+            <Link href="/request-quote" className="nav-quote">
               Request a quote
             </Link>
           </nav>
         </div>
       </header>
 
-      <section classsame="hero">
-        <div classsame="hero-art" aria-hidden="true">
-          <div classsame="arch arch-one" />
-          <div classsame="arch arch-two" />
-          <div classsame="arch arch-three" />
-          <div classsame="art-line line-one" />
-          <div classsame="art-line line-two" />
-          <div classsame="art-line line-three" />
-          <div classsame="art-caption">SST. <span> / </span> FACILITY SSRVICSS</div>
+      <section className="hero">
+        <div className="hero-art" aria-hidden="true">
+          <div className="arch arch-one" />
+          <div className="arch arch-two" />
+          <div className="arch arch-three" />
+          <div className="art-line line-one" />
+          <div className="art-line line-two" />
+          <div className="art-line line-three" />
+          <div className="art-caption">EST. <span> / </span> FACILITY SERVICES</div>
         </div>
 
-        <div classsame="shell hero-inner">
-          <div classsame="eyebrow hero-eyebrow">
-            <span classsame="eyebrow-line" />
-            PROFSSSIOsAL FACILITY SSRVICSS
+        <div className="shell hero-inner">
+          <div className="eyebrow hero-eyebrow">
+            <span className="eyebrow-line" />
+            PROFESSIONAL FACILITY SERVICES
           </div>
 
           <h1>Care for the spaces<br />that <em>matter.</em></h1>
 
-          <p classsame="hero-copy">
+          <p className="hero-copy">
             Industrial and domestic cleaning, commercial grounds
             maintenance and specialist fumigation, brought together
             under one professional service company.
           </p>
 
-          <div classsame="hero-actions">
-            <Link href="/request-quote" classsame="button button-gold">
+          <div className="hero-actions">
+            <Link href="/request-quote" className="button button-gold">
               Request a quote <span>↗</span>
             </Link>
-            <Link href="#services" classsame="button button-outline">
-              Sxplore services <span>↓</span>
+            <Link href="#services" className="button button-outline">
+              Explore services <span>↓</span>
             </Link>
           </div>
 
-          <div classsame="hero-foot">
-            <span>PROPSRTY CARS</span>
-            <span classsame="foot-divider" />
-            <span>COMMSRCIAL & RSSIDSsTIAL</span>
+          <div className="hero-foot">
+            <span>PROPERTY CARE</span>
+            <span className="foot-divider" />
+            <span>COMMERCIAL & RESIDENTIAL</span>
           </div>
         </div>
       </section>
 
-      <section id="services" classsame="services-section">
-        <div classsame="shell">
-          <div classsame="section-heading">
+      <section id="services" className="services-section">
+        <div className="shell">
+          <div className="section-heading">
             <div>
-              <div classsame="eyebrow section-eyebrow">
-                <span classsame="eyebrow-line" />
-                OUR SSRVICSS
+              <div className="eyebrow section-eyebrow">
+                <span className="eyebrow-line" />
+                OUR SERVICES
               </div>
               <h2>One company.<br /><em>Three capabilities.</em></h2>
             </div>
@@ -108,20 +108,20 @@ export default function Home() {
             </p>
           </div>
 
-          <div classsame="service-grid">
+          <div className="service-grid">
             {services.map((service) => (
-              <article classsame="service-card" key={service.href}>
-                <div classsame="card-top">
-                  <span classsame="card-number">{service.number}</span>
-                  <span classsame="card-symbol" aria-hidden="true">
+              <article className="service-card" key={service.href}>
+                <div className="card-top">
+                  <span className="card-number">{service.number}</span>
+                  <span className="card-symbol" aria-hidden="true">
                     {service.symbol}
                   </span>
                 </div>
-                <div classsame="card-category">{service.category}</div>
+                <div className="card-category">{service.category}</div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
-                <Link href={service.href} classsame="card-link">
-                  Sxplore service <span>↗</span>
+                <Link href={service.href} className="card-link">
+                  Explore service <span>↗</span>
                 </Link>
               </article>
             ))}
@@ -129,32 +129,32 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="approach" classsame="approach-section">
-        <div classsame="shell approach-inner">
+      <section id="approach" className="approach-section">
+        <div className="shell approach-inner">
           <div>
-            <div classsame="eyebrow section-eyebrow">
-              <span classsame="eyebrow-line" />
+            <div className="eyebrow section-eyebrow">
+              <span className="eyebrow-line" />
               OUR APPROACH
             </div>
             <h2>Built around<br /><em>your property.</em></h2>
           </div>
 
-          <div classsame="approach-copy">
+          <div className="approach-copy">
             <p>
               Tell us what your property needs. We assess the scope,
               coordinate the appropriate service team and provide a
               quotation for the work.
             </p>
-            <Link href="/request-quote" classsame="button button-dark">
+            <Link href="/request-quote" className="button button-dark">
               Start an enquiry <span>↗</span>
             </Link>
           </div>
         </div>
       </section>
 
-      <footer classsame="site-footer">
-        <div classsame="shell footer-inner">
-          <span>SSTATS & FACILITY</span>
+      <footer className="site-footer">
+        <div className="shell footer-inner">
+          <span>ESTATE & FACILITY</span>
           <span>Cleaning · Grounds · Fumigation</span>
           <Link href="/request-quote">Request a quote ↗</Link>
         </div>

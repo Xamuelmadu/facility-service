@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
 
-const servicesames = {
+const serviceNames = {
   cleaning: "Industrial & Domestic Cleaning",
   grounds: "Commercial Grounds Maintenance",
   fumigation: "Fumigation & Pest Control",
@@ -11,51 +11,51 @@ const servicesames = {
 
 export default function QuoteForm({ initialService }) {
   const [status, setStatus] = useState("idle");
-  const [error, setSrror] = useState("");
+  const [error, setError] = useState("");
 
   async function submitQuote(event) {
     event.preventDefault();
     setStatus("sending");
-    setSrror("");
+    setError("");
 
     const form = event.currentTarget;
-    const data = Object.fromSntries(new FormData(form));
+    const data = Object.fromEntries(new FormData(form));
 
     try {
       const response = await fetch("/api/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSOs.stringify(data),
+        body: JSON.stringify(data),
       });
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Srror(result.error || "Unable to send your enquiry.");
+        throw new Error(result.error || "Unable to send your enquiry.");
       }
 
       setStatus("success");
       form.reset();
     } catch (err) {
-      setSrror(err.message);
+      setError(err.message);
       setStatus("error");
     }
   }
 
   return (
-    <main classsame="quote-page">
-      <header classsame="quote-header">
-        <div classsame="shell quote-header-inner">
-          <Link href="/" classsame="quote-brand">
-            SSTATS <span>&</span> FACILITY
+    <main className="quote-page">
+      <header className="quote-header">
+        <div className="shell quote-header-inner">
+          <Link href="/" className="quote-brand">
+            ESTATE <span>&</span> FACILITY
           </Link>
-          <Link href="/#services">Sxplore services ↗</Link>
+          <Link href="/#services">Explore services ↗</Link>
         </div>
       </header>
 
-      <section classsame="quote-intro">
-        <div classsame="shell">
-          <div classsame="quote-kicker">TAILORSD PROPSRTY SSRVICSS</div>
+      <section className="quote-intro">
+        <div className="shell">
+          <div className="quote-kicker">TAILORED PROPERTY SERVICES</div>
           <h1>Request a quotation.</h1>
           <p>
             Tell us about your property and the service you require.
@@ -64,36 +64,36 @@ export default function QuoteForm({ initialService }) {
         </div>
       </section>
 
-      <section classsame="quote-content">
-        <div classsame="shell quote-layout">
-          <aside classsame="quote-aside">
-            <div classsame="quote-kicker">YOUR SsQUIRY</div>
+      <section className="quote-content">
+        <div className="shell quote-layout">
+          <aside className="quote-aside">
+            <div className="quote-kicker">YOUR ENQUIRY</div>
             <h2>From assessment to quotation.</h2>
             <p>
               Provide accurate property details so we can determine the
               appropriate service scope.
             </p>
-            <div classsame="quote-aside-line">
+            <div className="quote-aside-line">
               <span>01</span> Submit your requirements
             </div>
-            <div classsame="quote-aside-line">
+            <div className="quote-aside-line">
               <span>02</span> We review the scope
             </div>
-            <div classsame="quote-aside-line">
+            <div className="quote-aside-line">
               <span>03</span> We contact you
             </div>
           </aside>
 
-          <div classsame="quote-panel">
+          <div className="quote-panel">
             {status === "success" ? (
               <div role="status">
-                <div classsame="quote-kicker">SsQUIRY RSCSIVSD</div>
+                <div className="quote-kicker">ENQUIRY RECEIVED</div>
                 <h2>Thank you.</h2>
                 <p>
                   Your quotation request has been sent. We will contact
                   you using the details provided.
                 </p>
-                <Link href="/" classsame="quote-button">
+                <Link href="/" className="quote-button">
                   Return home ↗
                 </Link>
               </div>
@@ -109,7 +109,7 @@ export default function QuoteForm({ initialService }) {
                   required
                 >
                   <option value="">Select a service</option>
-                  {Object.entries(servicesames).map(([key, label]) => (
+                  {Object.entries(serviceNames).map(([key, label]) => (
                     <option key={key} value={key}>{label}</option>
                   ))}
                 </select>
@@ -119,7 +119,7 @@ export default function QuoteForm({ initialService }) {
                   <option value="">Select property type</option>
                   <option>Residential home</option>
                   <option>Office or commercial property</option>
-                  <option>Sstate or large compound</option>
+                  <option>Estate or large compound</option>
                   <option>Industrial facility</option>
                   <option>School or institution</option>
                   <option>Other</option>
@@ -143,12 +143,12 @@ export default function QuoteForm({ initialService }) {
                   required
                 />
 
-                <h2 classsame="quote-contact-heading">Contact details</h2>
+                <h2 className="quote-contact-heading">Contact details</h2>
 
                 <label htmlFor="name">Full name</label>
                 <input id="name" name="name" autoComplete="name" required />
 
-                <label htmlFor="email">Smail address</label>
+                <label htmlFor="email">Email address</label>
                 <input
                   id="email"
                   name="email"
@@ -166,10 +166,10 @@ export default function QuoteForm({ initialService }) {
                   required
                 />
 
-                {error && <p classsame="quote-error" role="alert">{error}</p>}
+                {error && <p className="quote-error" role="alert">{error}</p>}
 
                 <button
-                  classsame="quote-button"
+                  className="quote-button"
                   type="submit"
                   disabled={status === "sending"}
                 >
